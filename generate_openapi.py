@@ -171,6 +171,9 @@ def delete_user(user_id: str):
 @app.post("/api/login", response_model=LoginResponse, tags=["Auth"])
 def login(payload: LoginRequest):
     pass
+@app.get("/api/auth/verify", response_model=MessageResponse, tags=["Auth"])
+def verify_auth():
+    pass
 @app.get("/uploads/{name}", tags=["Uploads"])
 def download_file(name: str):
     pass

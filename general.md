@@ -36,14 +36,19 @@ docker compose up --build
 A API estará disponível na porta `5174` e o frontend na porta padrão do Vite (geralmente `5173`).
 
 ### Execução Local (Backend)
-1. Crie um ambiente virtual: `python -m venv venv`
-2. Instale dependências: `pip install -r back/requirements.txt`
-3. Inicialize o banco: `python back/init_db.py`
-4. Execute: `python back/app.py`
+1. Navegue até o diretório do backend: `cd back`
+2. Crie um ambiente virtual: `python -m venv venv`
+3. Ative o ambiente virtual:
+   - Windows: `venv\Scripts\activate`
+   - Linux/macOS: `source venv/bin/activate`
+4. Instale dependências: `pip install -r requirements.txt`
+5. Inicialize o banco: `python init_db.py`
+6. Execute: `python app.py 5174 True` (Os parâmetros são [PORTA] e [DEBUG])
 
 ### Execução Local (Frontend)
-1. Instale dependências: `npm install`
-2. Execute: `npm run dev`
+1. Em outro terminal, navegue até o diretório do frontend: `cd front`
+2. Instale dependências: `npm install`
+3. Execute o servidor de desenvolvimento: `npm run dev`
 
 ## Estrutura de Diretórios
 - `back/`: Código fonte do servidor Flask, modelos de dados e scripts de banco.

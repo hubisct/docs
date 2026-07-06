@@ -77,6 +77,8 @@ Este documento define os contratos da API para Spec Driven Development (SDD).
   - **Response (200):** Objeto User + `"token": "string"`.
   - **Response (400):** `{ "message": "email and password required" }` ou validação de formato.
   - **Response (401):** `{ "ok": false }`.
+- **GET `/auth/verify` (Auth Required)**
+  - **Response (200):** `{ "ok": true }`.
 
 ### Categorias
 - **GET `/categories`**
@@ -117,10 +119,8 @@ Este documento define os contratos da API para Spec Driven Development (SDD).
 ### Usuários
 - **GET `/users` (Admin Only)**
 - **POST `/users` (Admin Only)**
-- **POST `/users` (Admin Only)**
   - **Body:** `{ "email": "string", "password": "string", "name": "string", "role": "admin | owner", "enterpriseId": "string | null", "active": "boolean" }`
   - **Response (400):** validações de `email` e senha (min. 10 caracteres).
-- **PUT `/users/<id>` (Admin or Self)**
 - **PUT `/users/<id>` (Admin or Self)**
   - **Body:** campos parciais de User, incluindo `password`.
   - **Response (400):** validações de `email` e senha (min. 10 caracteres).
